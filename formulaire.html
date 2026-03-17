@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Formulaire d'inscription</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<h1>Formulaire d'inscription</h1>
+</header>
+
+<main>
+
+<form id="inscriptionForm" novalidate>
+
+<fieldset>
+
+<legend>Informations personnelles</legend>
+
+<div class="form-group">
+<label for="nom">Nom <span class="required">*</span></label>
+<input type="text" id="nom" name="nom" autocomplete="family-name" required minlength="2" placeholder="Entrez votre nom">
+</div>
+
+<div class="form-group">
+<label for="prenom">Prénom <span class="required">*</span></label>
+<input type="text" id="prenom" name="prenom" autocomplete="given-name" required minlength="2" placeholder="Entrez votre prénom">
+</div>
+
+<div class="form-group">
+<label for="email">Email <span class="required">*</span></label>
+<input type="email" id="email" name="email" autocomplete="email" required placeholder="exemple@gmail.com">
+</div>
+
+<div class="form-group">
+<label for="telephone">Téléphone <span class="required">*</span></label>
+<input type="tel" id="telephone" name="telephone" autocomplete="tel" required pattern="^(\+33|0)[1-9](\d{8})$" placeholder="0612345678 ou +33612345678" title="Entrez un numéro français valide.">
+<p class="hint">Format accepté : 0612345678 ou +33612345678</p>
+</div>
+
+<div class="form-group">
+<label for="dateNaissance">Date de naissance <span class="required">*</span></label>
+<input type="date" id="dateNaissance" name="dateNaissance" autocomplete="bday" required>
+</div>
+
+<div class="form-group">
+<label for="motDePasse">Mot de passe <span class="required">*</span></label>
+<input type="password" id="motDePasse" name="motDePasse" autocomplete="new-password" required minlength="8" pattern="^(?=.*[A-Z])(?=.*\d).{8,}$" placeholder="********">
+<p class="hint">Minimum 8 caractères, au moins 1 majuscule et 1 chiffre.</p>
+</div>
+
+<div class="form-group">
+<label for="confirmationMotDePasse">Confirmer le mot de passe <span class="required">*</span></label>
+<input type="password" id="confirmationMotDePasse" name="confirmationMotDePasse" required placeholder="********">
+</div>
+
+</fieldset>
+
+<fieldset>
+
+<legend>Préférences</legend>
+
+<div class="form-group">
+<label for="pays">Pays (liste déroulante) <span class="required">*</span></label>
+
+<select id="pays" name="pays" required autocomplete="country-name">
+<option value="">-- Sélectionnez un pays --</option>
+
+<optgroup label="Europe">
+<option>Espagne</option>
+<option>France</option>
+<option>Italie</option>
+</optgroup>
+
+<optgroup label="Afrique">
+<option>Maroc</option>
+<option>Tunisie</option>
+<option>Algérie</option>
+</optgroup>
+
+<optgroup label="Amérique">
+<option>États-Unis</option>
+<option>Canada</option>
+</optgroup>
+</select>
+</div>
+
+<div class="form-group">
+<label for="paysLibre">Ou saisissez un pays (datalist)</label>
+<input type="text" id="paysLibre" name="paysLibre" list="listePays" placeholder="Tapez un pays">
+
+<datalist id="listePays">
+<option value="Maroc">
+<option value="France">
+<option value="Espagne">
+<option value="Italie">
+<option value="Tunisie">
+<option value="Algérie">
+<option value="Canada">
+<option value="États-Unis">
+</datalist>
+</div>
+
+<div class="form-group">
+<label>Genre <span class="required">*</span></label>
+
+<div class="inline-options radio-group">
+<label><input type="radio" name="genre" required> Homme</label>
+<label><input type="radio" name="genre"> Femme</label>
+<label><input type="radio" name="genre"> Autre</label>
+</div>
+</div>
+
+<div class="form-group">
+<label>Centres d'intérêt</label>
+
+<div class="inline-options checkbox-group">
+<label><input type="checkbox"> Intelligence artificielle</label>
+<label><input type="checkbox"> Data Science</label>
+<label><input type="checkbox"> Analyse de données</label>
+<label><input type="checkbox"> Machine Learning</label>
+<label><input type="checkbox"> Programmation</label>
+<label><input type="checkbox"> Lecture</label>
+</div>
+</div>
+
+<div class="form-group">
+<label for="bio">Biographie</label>
+<textarea id="bio" name="bio" maxlength="250" placeholder="Écrivez ici..."></textarea>
+<p class="hint">250 caractères maximum.</p>
+</div>
+
+<div class="form-group">
+<label for="photo">Photo de profil</label>
+<input type="file" id="photo" name="photo" accept="image/*">
+</div>
+
+</fieldset>
+
+<fieldset>
+
+<legend>Validation finale</legend>
+
+<div class="form-group">
+<label class="cgu-label" for="cgu">
+<input type="checkbox" id="cgu" name="cgu" required>
+<span class="cgu-text">
+J'accepte les
+<a href="cgu.html" target="_blank">conditions générales d'utilisation</a>
+<span class="required">*</span>
+</span>
+</label>
+</div>
+
+<button type="submit" class="submit-btn">S'inscrire</button>
+
+</fieldset>
+
+</form>
+
+</main>
+
+<footer>
+<p>&copy; 2026 - Formulaire d'inscription</p>
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
